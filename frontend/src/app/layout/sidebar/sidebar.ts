@@ -1,6 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+
 
 interface NavItem {
   label: string;
@@ -10,7 +12,7 @@ interface NavItem {
 @Component({
   selector: 'app-sidebar',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, TranslocoPipe],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',
 })
@@ -23,12 +25,9 @@ export class Sidebar {
   // Todo lo que cuelga de /admin ya está protegido por adminGuard,
   // así que aquí no hace falta volver a filtrar por rol.
   readonly items: NavItem[] = [
-    { label: 'Resumen', path: '/admin' },
-    { label: 'Productos', path: '/admin/products' },
-    { label: 'Ofertas', path: '/admin/sales' },
-    { label: 'Reservas', path: '/admin/bookings' },
-    { label: 'Clientes', path: '/admin/clients' },
-    { label: 'Usuarios', path: '/admin/users' },
+    { label: 'Administrar skills', path: '/admin' },
+    { label: 'Administrar workExperience', path: '/admin/products' },
+    { label: 'Administrar studies', path: '/admin/sales' },
   ];
 
   closeSession(): void {

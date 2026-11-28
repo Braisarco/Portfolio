@@ -63,5 +63,10 @@
   },
   "canvas": {
     "title": "Pixelart"
+  },
+   "button": {
+    "add": "Añadir",
+    "delete": "Borrar",
+    "edit": "Editar"
   }
 }

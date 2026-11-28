@@ -23,13 +23,13 @@ export class Login {
   error = signal<string | null>(null);
 
   formLogin = this.fb.nonNullable.group({
-    email: ['', [Validators.required, Validators.email]],
+    email: [''],
     password: ['', Validators.required],
   });
 
   formRegistro = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.maxLength(100)]],
-    email: ['', [Validators.required, Validators.email]],
+    email: [''],
     password: ['', [Validators.required, Validators.minLength(8)]],
   });
 
@@ -78,7 +78,7 @@ export class Login {
 
   private redirigirTrasLogin(): void {
     if (this.authService.isAdmin()) {
-      this.router.navigateByUrl('/admin');
+      this.router.navigateByUrl('/');
       return;
     }
     const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/';

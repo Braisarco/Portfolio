@@ -33,7 +33,7 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),
+        loadComponent: () => import('./features/admin/admin').then((m) => m.Admin),
       },
       {
         path: 'users',

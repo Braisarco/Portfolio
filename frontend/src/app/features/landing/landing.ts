@@ -18,8 +18,9 @@ export class Landing implements OnInit {
 
   user = this.authService.user;
   isAuthenticated = this.authService.isAuthenticated;
+  isAdmin = this.authService.isAdmin;
 
-   readonly experienceIds = ['ntt', 'uvigo'];
+  readonly experienceIds = ['ntt', 'uvigo'];
   readonly educationIds = ['master', 'degree'];
 
   readonly stackGroups = [

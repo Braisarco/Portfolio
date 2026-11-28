@@ -1,11 +1,10 @@
 <aside class="sidebar">
-  <div class="brand">
-    <span class="brand-mark">EN</span>
-    <div>
-      <p class="brand-name">Estudio Nails</p>
-      <p class="brand-sub">Panel de gestión</p>
-    </div>
-  </div>
+  <a routerLink="/" class="brand">
+      <span class="brand-mark">
+            <img class="photo" src="assets/brais.png" alt="Brais Pérez Domínguez" width="50" height="60" />
+      </span>
+      <span class="brand-name">{{'webName.title' | transloco}}</span>
+    </a>
 
   <nav class="nav">
     @for (item of items; track item.path) {

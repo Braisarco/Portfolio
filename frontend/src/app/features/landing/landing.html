@@ -27,6 +27,13 @@
 </section>
 
 <section class="block">
+  @if (isAuthenticated()){ 
+    @if (isAdmin()) {
+              <button type="button" class="btn" >{{ 'button.add' | transloco }}</button>
+              <button type="button" class="btn" >{{ 'button.delete' | transloco }}</button>
+              <button type="button" class="btn" >{{ 'button.edit' | transloco }}</button>
+    }
+  }
   <h2>{{ 'stack.title' | transloco }}</h2>
   <div class="stack-grid">
     @for (group of stackGroups; track group.key) {
