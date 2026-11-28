@@ -1,0 +1,26 @@
+<section class="canvas-page">
+  <h1>Pixelarts</h1>
+
+  <div class="board">
+    <canvas #gridCanvas></canvas>
+  </div>
+
+  <div class="toolbar">
+    @for (color of palette; track $index; let i = $index) {
+      <button
+        type="button"
+        class="swatch"
+        [style.background-color]="color"
+        [class.active]="selected() === i"
+        [attr.aria-pressed]="selected() === i"
+        [attr.aria-label]="i === 0 ? 'Borrador' : 'Color ' + i"
+        (click)="selected.set(i)"
+      ></button>
+    }
+
+    <button type="button" class="tool" (click)="tool.set(tool() === 'paint' ? 'pan' : 'paint')">
+      {{ tool() === 'paint' ? 'Mover' : 'Pintar' }}
+    </button>
+    <button type="button" class="tool" (click)="fitToView()">Ver todo</button>
+  </div>
+</section>

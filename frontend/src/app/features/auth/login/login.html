@@ -1,0 +1,109 @@
+<div class="auth-screen">
+  <div class="auth-card">
+    <div class="brand">
+      <span class="brand-mark">EN</span>
+      <div>
+        <p class="brand-name">Estudio Nails</p>
+        <p class="brand-sub">Panel de gestión</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button
+        type="button"
+        class="tab"
+        [class.active]="modo() === 'login'"
+        (click)="cambiarModo('login')"
+      >
+        Iniciar sesión
+      </button>
+      <button
+        type="button"
+        class="tab"
+        [class.active]="modo() === 'registro'"
+        (click)="cambiarModo('registro')"
+      >
+        Crear cuenta
+      </button>
+    </div>
+
+    @if (error()) {
+      <div class="alert">{{ error() }}</div>
+    }
+
+    @if (modo() === 'login') {
+      <form [formGroup]="formLogin" (ngSubmit)="enviarLogin()">
+        <div class="field">
+          <label for="login-email">Correo electrónico</label>
+          <input
+            id="login-email"
+            class="input"
+            type="email"
+            formControlName="email"
+            placeholder="tu@correo.com"
+            [class.invalid]="formLogin.controls.email.invalid && formLogin.controls.email.touched"
+          />
+        </div>
+
+        <div class="field">
+          <label for="login-password">Contraseña</label>
+          <input
+            id="login-password"
+            class="input"
+            type="password"
+            formControlName="password"
+            placeholder="••••••••"
+            [class.invalid]="formLogin.controls.password.invalid && formLogin.controls.password.touched"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" [disabled]="cargando()">
+          {{ cargando() ? 'Entrando…' : 'Entrar' }}
+        </button>
+      </form>
+    } @else {
+      <form [formGroup]="formRegistro" (ngSubmit)="enviarRegistro()">
+        <div class="field">
+          <label for="reg-nombre">Nombre completo</label>
+          <input
+            id="reg-nombre"
+            class="input"
+            type="text"
+            formControlName="name"
+            placeholder="Marta Rodríguez"
+            [class.invalid]="formRegistro.controls.name.invalid && formRegistro.controls.name.touched"
+          />
+        </div>
+
+        <div class="field">
+          <label for="reg-email">Correo electrónico</label>
+          <input
+            id="reg-email"
+            class="input"
+            type="email"
+            formControlName="email"
+            placeholder="tu@correo.com"
+            [class.invalid]="formRegistro.controls.email.invalid && formRegistro.controls.email.touched"
+          />
+        </div>
+
+        <div class="field">
+          <label for="reg-password">Contraseña</label>
+          <input
+            id="reg-password"
+            class="input"
+            type="password"
+            formControlName="password"
+            placeholder="Mínimo 8 caracteres"
+            [class.invalid]="formRegistro.controls.password.invalid && formRegistro.controls.password.touched"
+          />
+          <span class="hint">Las cuentas creadas aquí son siempre de tipo cliente.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" [disabled]="cargando()">
+          {{ cargando() ? 'Creando cuenta…' : 'Crear cuenta' }}
+        </button>
+      </form>
+    }
+  </div>
+</div>

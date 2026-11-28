@@ -1,0 +1,67 @@
+{ "title": {
+    "title": "Braisarco's Portfolio",
+    "cta": "Come and see"
+  },
+  "hero": {
+    "welcome": "Bienvenido de nuevo, {{name}}",
+    "role": "Ingeniero informático · High Performance Computing",
+    "title": "Soy Brais Pérez. Creo software eficiente, del backend al hardware.",
+    "subtitle": "Me apasiona generar soluciones eficientes e innovadoras: desde microservicios en Java y Angular hasta optimización de código con C++ y CUDA.",
+    "cta_work": "Ver mi trabajo",
+    "cta_contact": "Contactar"
+  },
+  "about": {
+    "title": "Sobre mí",
+    "p1": "Soy ingeniero informático con máster en Computación de Altas Prestaciones, y también tengo experiencia en desarrollo FullStack.",
+    "p2": "He trabajado con distintas metodologías y estructuras de equipo, con experiencia en desarrollo ágil y herramientas como Jira.",
+    "location": "A Coruña, Galicia",
+    "languages": "Galego y español (nativo) · English C1"
+  },
+  "stack": {
+    "title": "Tecnologías",
+    "backend": "Backend",
+    "frontend": "Frontend",
+    "hpc": "HPC y sistemas",
+    "data": "Datos, cloud y herramientas"
+  },
+  "experience": {
+    "title": "Experiencia",
+    "ntt": {
+      "period": "Sep 2023 – Dic 2025",
+      "role": "Ingeniero de software",
+      "company": "NTT Data",
+      "text": "Backend en Java con Spring y gestión de bases de datos, desarrollo y mantenimiento de ETL sobre OpenSearch, scripts de automatización y web scraping en Python, frontend con Angular y Thymeleaf, y administración de entornos IaaS."
+    },
+    "uvigo": {
+      "period": "Sep 2022 – Jun 2023",
+      "role": "Becario de infraestructuras",
+      "company": "Universidad de Vigo",
+      "text": "Administración de los sistemas informáticos de la Escuela Superior de Ingeniería Informática: reparación de equipos, gestión de incidencias de red y hardware, cuentas de estudiantes e instalaciones masivas en laboratorios."
+    }
+  },
+  "education": {
+    "title": "Educación",
+    "master": {
+      "period": "Sep 2025 – actualidad",
+      "title": "Máster en Computación de Altas Prestaciones (HPC)",
+      "school": "Universidad de A Coruña",
+      "text": "Trabajo en centros de supercomputación y centros de datos, y aprovechamiento máximo del hardware y software para procesar información que de otro modo sería inviable."
+    },
+    "degree": {
+      "period": "Sep 2019 – Jul 2024",
+      "title": "Grado en Ingeniería Informática",
+      "school": "Universidad de Vigo",
+      "text": "Formación completa en ingeniería informática."
+    }
+  },
+  "cta": {
+    "title": "Trabajemos juntos",
+    "text": "¿Tienes un proyecto o una oferta? Escríbeme."
+  },
+  "webName": {
+    "title": "Portfolio de Braisarco"
+  },
+  "canvas": {
+    "title": "Pixelart"
+  }
+}

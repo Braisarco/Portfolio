@@ -1,0 +1,48 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.card {
+  display: block;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  text-decoration: none;
+  color: var(--color-ink);
+  transition: border-color 0.15s ease, transform 0.05s ease;
+}
+
+.card:hover {
+  border-color: var(--color-primary);
+}
+
+.card h3 {
+  font-size: 17px;
+  margin-bottom: var(--space-2);
+}
+
+.card p {
+  color: var(--color-ink-muted);
+  font-size: 14px;
+}
+
+.link-secundario {
+  display: inline-block;
+  margin-top: var(--space-5);
+  font-size: 13px;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+}
+
+.link-secundario:hover {
+  color: var(--color-primary);
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

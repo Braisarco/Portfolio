@@ -1,0 +1,14 @@
+<div class="lang-switcher" role="group" aria-label="Idioma / Language">
+  @for (l of langs; track l.code) {
+    <button
+      type="button"
+      [class.active]="active() === l.code"
+      [attr.aria-pressed]="active() === l.code"
+      [attr.lang]="l.code"
+      [attr.aria-label]="l.name"
+      (click)="set(l.code)"
+    >
+      {{ l.label }}
+    </button>
+  }
+</div>

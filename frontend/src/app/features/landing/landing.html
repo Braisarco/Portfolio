@@ -1,0 +1,80 @@
+<section class="hero">
+  @if (isAuthenticated()) {
+    <span class="eyebrow">{{ 'hero.welcome' | transloco: { name: user()?.name } }}</span>
+  }
+  <p class="eyebrow">{{ 'hero.role' | transloco }}</p>
+  <h1>{{ 'hero.title' | transloco }}</h1>
+  <p class="subtitle">{{ 'hero.subtitle' | transloco }}</p>
+  <div class="hero-actions">
+    <a routerLink="/work" class="btn btn-primary">{{ 'hero.cta_work' | transloco }}</a>
+    <a routerLink="/contact" class="btn btn-ghost">{{ 'hero.cta_contact' | transloco }}</a>
+  </div>
+</section>
+
+<section class="block about">
+  <h2>{{ 'about.title' | transloco }}</h2>
+  <div class="about-grid">
+    <img class="photo" src="assets/brais.png" alt="Brais Pérez Domínguez" width="320" height="400" />
+    <div class="about-text">
+      <p>{{ 'about.p1' | transloco }}</p>
+      <p>{{ 'about.p2' | transloco }}</p>
+      <ul class="facts">
+        <li>{{ 'about.location' | transloco }}</li>
+        <li>{{ 'about.languages' | transloco }}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>{{ 'stack.title' | transloco }}</h2>
+  <div class="stack-grid">
+    @for (group of stackGroups; track group.key) {
+      <div class="stack-group">
+        <h3>{{ 'stack.' + group.key | transloco }}</h3>
+        <ul class="chips">
+          @for (item of group.items; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="block">
+  <h2>{{ 'experience.title' | transloco }}</h2>
+  @for (id of experienceIds; track id) {
+    <article class="timeline-item">
+      <span class="period">{{ 'experience.' + id + '.period' | transloco }}</span>
+      <div>
+        <h3>{{ 'experience.' + id + '.role' | transloco }}</h3>
+        <p class="company">{{ 'experience.' + id + '.company' | transloco }}</p>
+        <p>{{ 'experience.' + id + '.text' | transloco }}</p>
+      </div>
+    </article>
+  }
+</section>
+
+<section class="block">
+  <h2>{{ 'education.title' | transloco }}</h2>
+  @for (id of educationIds; track id) {
+    <article class="timeline-item">
+      <span class="period">{{ 'education.' + id + '.period' | transloco }}</span>
+      <div>
+        <h3>{{ 'education.' + id + '.title' | transloco }}</h3>
+        <p class="company">{{ 'education.' + id + '.school' | transloco }}</p>
+        <p>{{ 'education.' + id + '.text' | transloco }}</p>
+      </div>
+    </article>
+  }
+</section>
+
+<section class="block cta">
+  <h2>{{ 'cta.title' | transloco }}</h2>
+  <p>{{ 'cta.text' | transloco }}</p>
+  <div class="hero-actions">
+    <a href="mailto:braisarco@gmail.com" class="btn btn-primary">braisarco@gmail.com</a>
+    <a href="https://linkedin.com/in/braisarco" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+  </div>
+</section>

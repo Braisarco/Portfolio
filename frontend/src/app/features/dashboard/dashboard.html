@@ -1,0 +1,19 @@
+<div class="page-header">
+  <div>
+    <h1>Panel de administración</h1>
+    @if (user(); as u) {
+      <p>Hola, {{ u.name }}. Elige qué quieres gestionar.</p>
+    }
+  </div>
+</div>
+
+<div class="grid">
+  @for (item of secciones; track item.path) {
+    <a class="card" [routerLink]="item.path">
+      <h3>{{ item.label }}</h3>
+      <p>{{ item.desc }}</p>
+    </a>
+  }
+</div>
+
+<a class="link-secundario" routerLink="/admin/clients">Ver también: gestión de clientes →</a>

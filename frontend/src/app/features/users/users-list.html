@@ -1,0 +1,136 @@
+<div class="page-header">
+  <div>
+    <h1>Usuarios</h1>
+    <p>Cuentas de acceso al panel y a la reserva online.</p>
+  </div>
+  <button type="button" class="btn btn-primary" (click)="openNew()">+ Nuevo usuario</button>
+</div>
+
+<div class="toolbar">
+  <input
+    class="input search"
+    type="search"
+    placeholder="Buscar por nombre…"
+    [value]="search()"
+    (input)="onSearch($any($event.target).value)"
+  />
+</div>
+
+<div class="table-wrap">
+  @if (loading()) {
+    <div class="empty-state">Cargando usuarios…</div>
+  } @else if (users().length === 0) {
+    <div class="empty-state">
+      <h3>Todavía no hay usuarios</h3>
+      <p>Crea el primero con el botón "Nuevo usuario".</p>
+    </div>
+  } @else {
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Correo</th>
+          <th>Rol</th>
+          <th>Estado</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of users(); track user.id) {
+          <tr>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>
+              <span class="badge" [class.badge-success]="user.role === 'ADMIN'" [class.badge-neutral]="user.role === 'CLIENT'">
+                {{ user.role === 'ADMIN' ? 'Administrador' : 'Cliente' }}
+              </span>
+            </td>
+            <td>
+              <span class="badge" [class.badge-success]="user.enabled" [class.badge-neutral]="!user.enabled">
+                {{ user.enabled ? 'Activo' : 'Deshabilitado' }}
+              </span>
+            </td>
+            <td>
+              <div class="row-actions">
+                <button type="button" class="btn btn-ghost btn-icon" (click)="openEdit(user)" aria-label="Editar">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                  </svg>
+                </button>
+                <button type="button" class="btn btn-danger-ghost btn-icon" (click)="delete(user)" aria-label="Eliminar">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6" />
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
+
+<app-slide-panel
+  [open]="openPanel()"
+  [title]="editingId() ? 'Editar usuario' : 'Nuevo usuario'"
+  subtitle="Controla quién puede entrar al panel y con qué rol."
+  (closed)="closePanel()"
+>
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <div class="field">
+      <label for="name">Nombre completo</label>
+      <input
+        id="name"
+        class="input"
+        type="text"
+        formControlName="name"
+        [class.invalid]="form.controls.name.invalid && form.controls.name.touched"
+      />
+    </div>
+
+    <div class="field">
+      <label for="email">Correo electrónico</label>
+      <input
+        id="email"
+        class="input"
+        type="email"
+        formControlName="email"
+        [class.invalid]="form.controls.email.invalid && form.controls.email.touched"
+      />
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="role">Rol</label>
+        <select id="role" class="select" formControlName="role">
+          <option value="CLIENT">Cliente</option>
+          <option value="ADMIN">Administrador</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="enabled">Estado</label>
+        <select id="enabled" class="select" formControlName="enabled">
+          <option [ngValue]="true">Activo</option>
+          <option [ngValue]="false">Deshabilitado</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="password">
+        {{ editingId() ? 'Nueva contraseña (opcional)' : 'Contraseña inicial' }}
+      </label>
+      <input id="password" class="input" type="password" formControlName="password" placeholder="Mínimo 8 caracteres" />
+      @if (editingId()) {
+        <span class="hint">Déjalo en blanco para no cambiar la contraseña actual.</span>
+      }
+    </div>
+
+    <div class="panel-actions">
+      <button type="button" class="btn btn-ghost" (click)="closePanel()">Cancelar</button>
+      <button type="submit" class="btn btn-primary">Guardar usuario</button>
+    </div>
+  </form>
+</app-slide-panel>

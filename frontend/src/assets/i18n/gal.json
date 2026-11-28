@@ -1,0 +1,67 @@
+{ "title": {
+    "title": "Braisarco's Portfolio",
+    "cta": "Come and see"
+  },
+  "hero": {
+    "welcome": "Welcome back, {{name}}",
+    "role": "Computer engineer · High Performance Computing",
+    "title": "I'm Brais Pérez. I build efficient software, from backend to hardware.",
+    "subtitle": "I love creating efficient, innovative solutions: from Java and Angular microservices to code optimization with C++ and CUDA.",
+    "cta_work": "See my work",
+    "cta_contact": "Get in touch"
+  },
+  "about": {
+    "title": "About me",
+    "p1": "I'm a computer engineer with a master's in High Performance Computing, and I also have full-stack development experience.",
+    "p2": "I've worked with different methodologies and team structures, with experience in agile development and tools like Jira.",
+    "location": "A Coruña, Galicia (Spain)",
+    "languages": "Galician and Spanish (native) · English C1"
+  },
+  "stack": {
+    "title": "Tech stack",
+    "backend": "Backend",
+    "frontend": "Frontend",
+    "hpc": "HPC & systems",
+    "data": "Data, cloud & tools"
+  },
+  "experience": {
+    "title": "Experience",
+    "ntt": {
+      "period": "Sep 2023 – Dec 2025",
+      "role": "Software engineer",
+      "company": "NTT Data",
+      "text": "Java backend with Spring and database management, development and maintenance of ETL pipelines on OpenSearch, automation scripts and web scraping in Python, frontend with Angular and Thymeleaf, and IaaS environment administration."
+    },
+    "uvigo": {
+      "period": "Sep 2022 – Jun 2023",
+      "role": "Infrastructure intern",
+      "company": "University of Vigo",
+      "text": "Administration of the computer systems of the School of Computer Engineering: equipment repair, network and hardware incident handling, student accounts and mass installations in labs."
+    }
+  },
+  "education": {
+    "title": "Education",
+    "master": {
+      "period": "Sep 2025 – present",
+      "title": "Master's in High Performance Computing (HPC)",
+      "school": "University of A Coruña",
+      "text": "Work in supercomputing centers and data centers, getting the most out of every piece of hardware and software to process data that would otherwise be out of reach."
+    },
+    "degree": {
+      "period": "Sep 2019 – Jul 2024",
+      "title": "Bachelor's in Computer Engineering",
+      "school": "University of Vigo",
+      "text": "Complete training in computer engineering."
+    }
+  },
+  "cta": {
+    "title": "Let's work together",
+    "text": "Have a project or an offer? Write to me."
+  },
+  "webName": {
+    "title": "Portfolio de Braisarco"
+  },
+  "canvas": {
+    "title": "Pixelart"
+  }
+}
