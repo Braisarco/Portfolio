@@ -1,0 +1,71 @@
+<section>
+  <div class="head">
+    <h2>Skills</h2>
+    <button type="button" class="btn primary" (click)="create()">Nueva skill</button>
+  </div>
+
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  @if (showForm()) {
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="row">
+        <div class="field">
+          <label for="sk-name">Nombre</label>
+          <input id="sk-name" type="text" formControlName="name" />
+        </div>
+        <div class="field check">
+          <input id="sk-imp" type="checkbox" formControlName="important" />
+          <label for="sk-imp">Destacada</label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="sk-work">Experiencia asociada</label>
+          <select id="sk-work" formControlName="workExperienceId">
+            <option [ngValue]="null">Ninguna</option>
+            @for (w of works(); track w.id) {
+              <option [ngValue]="w.id">{{ w.role }} · {{ w.company }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="sk-study">Estudio asociado</label>
+          <select id="sk-study" formControlName="studiesId">
+            <option [ngValue]="null">Ninguno</option>
+            @for (s of studies(); track s.id) {
+              <option [ngValue]="s.id">{{ s.institution }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn primary" [disabled]="form.invalid">
+          {{ editingId() === null ? 'Crear' : 'Guardar cambios' }}
+        </button>
+        <button type="button" class="btn" (click)="cancel()">Cancelar</button>
+      </div>
+    </form>
+  }
+
+  <ul class="list">
+    @for (s of items(); track s.id) {
+      <li class="item">
+        <div>
+          <h3>
+            {{ s.name }}
+            @if (s.important) { <span class="badge">Destacada</span> }
+          </h3>
+          <span class="meta">
+            {{ s.workExperience?.company ?? '—' }} · {{ s.studies?.institution ?? '—' }}
+          </span>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" (click)="edit(s)">Editar</button>
+          <button type="button" class="btn danger" (click)="remove(s)">Eliminar</button>
+        </div>
+      </li>
+    } @empty {
+      <li class="empty">Todavía no hay skills.</li>
+    }
+  </ul>
+</section>

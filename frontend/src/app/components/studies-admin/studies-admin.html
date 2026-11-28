@@ -1,0 +1,71 @@
+<section>
+  <div class="head">
+    <h2>Estudios</h2>
+    <button type="button" class="btn primary" (click)="create()">Nuevo estudio</button>
+  </div>
+
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  @if (showForm()) {
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="row">
+        <div class="field">
+          <label for="st-inst">Institución</label>
+          <input id="st-inst" type="text" formControlName="institution" />
+        </div>
+        <div class="field">
+          <label for="st-type">Tipo</label>
+          <select id="st-type" formControlName="type">
+            @for (t of types; track t) { <option [value]="t">{{ t }}</option> }
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="st-start">Inicio</label>
+          <input id="st-start" type="date" formControlName="startDate" />
+        </div>
+        @if (!form.controls.stillActive.value) {
+          <div class="field">
+            <label for="st-end">Fin</label>
+            <input id="st-end" type="date" formControlName="endDate" />
+          </div>
+        }
+        <div class="field check">
+          <input id="st-active" type="checkbox" formControlName="stillActive" />
+          <label for="st-active">En curso</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="st-desc">Descripción</label>
+        <textarea id="st-desc" formControlName="description"></textarea>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn primary" [disabled]="form.invalid">
+          {{ editingId() === null ? 'Crear' : 'Guardar cambios' }}
+        </button>
+        <button type="button" class="btn" (click)="cancel()">Cancelar</button>
+      </div>
+    </form>
+  }
+
+  <ul class="list">
+    @for (s of items(); track s.id) {
+      <li class="item">
+        <div>
+          <h3>{{ s.institution }} <span class="badge">{{ s.type }}</span></h3>
+          <span class="meta">
+            {{ s.startDate | date: 'MMM y' }} – {{ s.stillActive ? 'actualidad' : (s.endDate | date: 'MMM y') }}
+          </span>
+          @if (s.description) { <p>{{ s.description }}</p> }
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" (click)="edit(s)">Editar</button>
+          <button type="button" class="btn danger" (click)="remove(s)">Eliminar</button>
+        </div>
+      </li>
+    } @empty {
+      <li class="empty">Todavía no hay estudios.</li>
+    }
+  </ul>
+</section>

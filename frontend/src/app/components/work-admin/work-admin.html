@@ -1,0 +1,76 @@
+<section>
+  <div class="head">
+    <h2>Experiencia laboral</h2>
+    <button type="button" class="btn primary" (click)="create()">Nueva experiencia</button>
+  </div>
+
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  @if (showForm()) {
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="row">
+        <div class="field">
+          <label for="we-company">Empresa</label>
+          <input id="we-company" type="text" formControlName="company" />
+        </div>
+        <div class="field">
+          <label for="we-role">Puesto</label>
+          <input id="we-role" type="text" formControlName="role" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="we-start">Inicio</label>
+          <input id="we-start" type="date" formControlName="startDate" />
+        </div>
+        @if (!form.controls.stillActive.value) {
+          <div class="field">
+            <label for="we-end">Fin</label>
+            <input id="we-end" type="date" formControlName="endDate" />
+          </div>
+        }
+        <div class="field check">
+          <input id="we-active" type="checkbox" formControlName="stillActive" />
+          <label for="we-active">Trabajo actual</label>
+        </div>
+        <div class="field check">
+          <input id="we-imp" type="checkbox" formControlName="important" />
+          <label for="we-imp">Destacada</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="we-desc">Descripción</label>
+        <textarea id="we-desc" formControlName="description"></textarea>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn primary" [disabled]="form.invalid">
+          {{ editingId() === null ? 'Crear' : 'Guardar cambios' }}
+        </button>
+        <button type="button" class="btn" (click)="cancel()">Cancelar</button>
+      </div>
+    </form>
+  }
+
+  <ul class="list">
+    @for (w of items(); track w.id) {
+      <li class="item">
+        <div>
+          <h3>
+            {{ w.role }} · {{ w.company }}
+            @if (w.important) { <span class="badge">Destacada</span> }
+          </h3>
+          <span class="meta">
+            {{ w.startDate | date: 'MMM y' }} – {{ w.stillActive ? 'actualidad' : (w.endDate | date: 'MMM y') }}
+          </span>
+          @if (w.description) { <p>{{ w.description }}</p> }
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" (click)="edit(w)">Editar</button>
+          <button type="button" class="btn danger" (click)="remove(w)">Eliminar</button>
+        </div>
+      </li>
+    } @empty {
+      <li class="empty">Todavía no hay experiencia.</li>
+    }
+  </ul>
+</section>
