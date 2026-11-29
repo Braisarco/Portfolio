@@ -4,7 +4,7 @@ import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { AuthResponse, LoginRequest, RegisterRequest } from '../models/user.model';
 
-const STORAGE_KEY = 'nailsalon_auth';
+const STORAGE_KEY = 'portfolio';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
