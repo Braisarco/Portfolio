@@ -25,6 +25,9 @@ public class Studies {
     @Column(nullable = false, length = 1000, name="institution")
     private String institution;
 
+    @Column(nullable = false, length = 1000, name="name")
+    private String name;
+
     @Column(name="stillActive")
     private boolean stillActive;
 

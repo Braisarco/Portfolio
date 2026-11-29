@@ -4,6 +4,7 @@ export const STUDY_TYPES: StudyType[] = ['DEGREE', 'MASTER', 'COURSE', 'CERTIFIC
 /** Las fechas viajan como "YYYY-MM-DD". */
 export interface Study {
   id: number;
+  name: string;
   institution: string;
   stillActive: boolean;
   startDate: string;

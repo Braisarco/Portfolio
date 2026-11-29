@@ -7,15 +7,15 @@ import {
 
 @Injectable({ providedIn: 'root' })
 export class StudyService extends CrudService<Study, StudyInput> {
-  protected readonly url = `${environment.apiUrl}/studies`;
+  protected readonly path = 'studies';
 }
 
 @Injectable({ providedIn: 'root' })
 export class WorkExperienceService extends CrudService<WorkExperience, WorkExperienceInput> {
-  protected readonly url = `${environment.apiUrl}/work-experiences`;
+  protected readonly path = 'work-experiences';
 }
 
 @Injectable({ providedIn: 'root' })
 export class SkillService extends CrudService<Skill, SkillInput> {
-  protected readonly url = `${environment.apiUrl}/skills`;
+  protected readonly path = 'skills';
 }

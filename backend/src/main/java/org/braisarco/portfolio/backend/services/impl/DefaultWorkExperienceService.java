@@ -21,13 +21,13 @@ public class DefaultWorkExperienceService implements WorkExperienceService {
     }
 
     @Override
-    public WorkExperience createWorkExperience(WorkExperience study) {
-        return workExperienceRepository.save(study);
+    public WorkExperience createWorkExperience(WorkExperience work) {
+        return workExperienceRepository.save(work);
     }
 
     @Override
-    public void deleteWorkExperience(WorkExperience study) {
-        workExperienceRepository.delete(study);
+    public void deleteWorkExperience(WorkExperience work) {
+        workExperienceRepository.delete(work);
     }
 
     @Override
@@ -38,22 +38,22 @@ public class DefaultWorkExperienceService implements WorkExperienceService {
 
     @Override
     @Transactional(readOnly = true)
-    public WorkExperience getDetaildedWorkExperience(WorkExperience study) {
-        return workExperienceRepository.findById(study.getId())
+    public WorkExperience getDetaildedWorkExperience(WorkExperience work) {
+        return workExperienceRepository.findById(work.getId())
                 .orElseThrow(() -> new RuntimeException(
-                        "Work experience not found with id: " + study.getId()
+                        "Work experience not found with id: " + work.getId()
                 ));
     }
 
     @Override
-    public WorkExperience editWorkExperience(WorkExperience study) {
-        if (study.getId() == null ||
-                !workExperienceRepository.existsById(study.getId())) {
+    public WorkExperience editWorkExperience(WorkExperience work) {
+        if (work.getId() == null ||
+                !workExperienceRepository.existsById(work.getId())) {
             throw new RuntimeException(
                     "Cannot update work experience: it does not exist"
             );
         }
 
-        return workExperienceRepository.save(study);
+        return workExperienceRepository.save(work);
     }
 }

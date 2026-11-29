@@ -21,6 +21,7 @@ export class StudiesAdmin implements OnInit {
   readonly error = signal<string | null>(null);
 
   readonly form = this.fb.group({
+    name: ['', [Validators.required, Validators.maxLength(100)]],
     institution: ['', [Validators.required, Validators.maxLength(100)]],
     type: ['DEGREE' as StudyType, Validators.required],
     startDate: ['', Validators.required],
@@ -46,6 +47,7 @@ export class StudiesAdmin implements OnInit {
 
   edit(s: Study): void {
     this.form.setValue({
+      name: s.name,
       institution: s.institution,
       type: s.type,
       startDate: s.startDate.slice(0, 10),
@@ -67,6 +69,7 @@ export class StudiesAdmin implements OnInit {
     if (this.form.invalid) return;
     const v = this.form.getRawValue();
     const body: StudyInput = {
+      name: v.name,
       institution: v.institution,
       type: v.type,
       startDate: v.startDate,

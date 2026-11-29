@@ -15,6 +15,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/")
 @RequiredArgsConstructor
+@CrossOrigin
 public class DefaultController {
 
     private final SkillsService skillsService;
