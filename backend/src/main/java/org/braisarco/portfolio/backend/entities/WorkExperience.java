@@ -21,10 +21,10 @@ public class WorkExperience {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 100, name="company")
+    @Column(nullable = false, length = 1000, name="company")
     private String company;
 
-    @Column(nullable = false, length = 20, name="role")
+    @Column(nullable = false, length = 100, name="role")
     private String role;
 
     @Column(name="stillActive")

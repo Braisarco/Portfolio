@@ -39,7 +39,7 @@ public class User implements UserDetails {
     private String password;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false, length = 100)
     private Role role;
 
     // Si en el futuro quieres poder desactivar cuentas sin borrarlas

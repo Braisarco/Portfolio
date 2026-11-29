@@ -22,7 +22,7 @@ public class Studies {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 100, name="institution")
+    @Column(nullable = false, length = 1000, name="institution")
     private String institution;
 
     @Column(name="stillActive")
