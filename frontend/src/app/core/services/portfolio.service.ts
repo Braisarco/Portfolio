@@ -12,7 +12,7 @@ export class StudyService extends CrudService<Study, StudyInput> {
 
 @Injectable({ providedIn: 'root' })
 export class WorkExperienceService extends CrudService<WorkExperience, WorkExperienceInput> {
-  protected readonly path = 'work-experiences';
+  protected readonly path = 'work-experience';
 }
 
 @Injectable({ providedIn: 'root' })

@@ -23,7 +23,7 @@ export class StudiesAdmin implements OnInit {
   readonly form = this.fb.group({
     name: ['', [Validators.required, Validators.maxLength(100)]],
     institution: ['', [Validators.required, Validators.maxLength(100)]],
-    type: ['DEGREE' as StudyType, Validators.required],
+    type: ['BACHELORS_DEGREE' as StudyType, Validators.required],
     startDate: ['', Validators.required],
     endDate: [''],
     stillActive: [false],

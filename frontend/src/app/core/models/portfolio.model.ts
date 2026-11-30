@@ -1,5 +1,5 @@
-export type StudyType = 'DEGREE' | 'MASTER' | 'COURSE' | 'CERTIFICATION'; // ajusta a tu enum
-export const STUDY_TYPES: StudyType[] = ['DEGREE', 'MASTER', 'COURSE', 'CERTIFICATION'];
+export type StudyType = 'LANGUAGE_CERTIFICATE' | 'MASTER' | 'DOCTORATE' | 'BACHELORS_DEGREE' | 'CERTIFICATE' | 'COURSE'; // ajusta a tu enum
+export const STUDY_TYPES: StudyType[] = ['LANGUAGE_CERTIFICATE', 'MASTER', 'DOCTORATE', 'BACHELORS_DEGREE', 'CERTIFICATE', 'COURSE'];
 
 /** Las fechas viajan como "YYYY-MM-DD". */
 export interface Study {

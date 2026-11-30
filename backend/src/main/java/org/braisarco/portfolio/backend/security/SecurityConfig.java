@@ -40,13 +40,14 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
 
                         // Solo administradores
-                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
 
                         // Endpoints públicos
                         .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers("/skills/**").permitAll()
-                        .requestMatchers("/studies/**").permitAll()
-                        .requestMatchers("/work-experience/**").permitAll()
+                        .requestMatchers("/api/skills/**").permitAll()
+                        .requestMatchers("/api/work-experience/**").permitAll()
+                        .requestMatchers("/api/studies/**").permitAll()
+
 
                         // Resto de endpoints
                         .anyRequest().authenticated()
